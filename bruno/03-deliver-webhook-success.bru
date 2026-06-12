@@ -1,0 +1,25 @@
+meta {
+  name: 03 Deliver Webhook (success)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/dev/webhooks/fake_a/deliver
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "providerPaymentId": "{{providerPaymentId}}",
+    "outcome": "ok"
+  //   ,
+  //   "eventId": "idem-2" this rewriten with unique code
+  }
+}
+
+docs {
+  Simulates the PSP confirming the payment. Payment: pending -> succeeded.
+  Fixed eventId so request 04 can replay the exact same event.
+}

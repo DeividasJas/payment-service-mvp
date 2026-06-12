@@ -1,0 +1,29 @@
+meta {
+  name: 12 Webhook with Bad Signature (401 demo)
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/v1/webhooks/fake_a
+  body: json
+  auth: none
+}
+
+headers {
+  x-fake-signature: WRONG
+}
+
+body:json {
+  {
+    "event_id": "evt_forged",
+    "payment_ref": "{{providerPaymentId}}",
+    "outcome": "ok"
+  }
+}
+
+docs {
+  Direct hit on the real PSP webhook endpoint with an invalid signature.
+  Adapter rejects -> 401. Without this check anyone could mark payments
+  as succeeded.
+}

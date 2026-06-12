@@ -1,0 +1,19 @@
+meta {
+  name: 02 Get Payment
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1/payments/{{paymentId}}
+  body: none
+  auth: none
+}
+
+headers {
+  x-api-key: {{apiKey}}
+}
+
+docs {
+  Fetch current state of a payment. paymentId auto-set by 01.
+}

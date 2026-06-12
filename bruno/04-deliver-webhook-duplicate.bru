@@ -1,0 +1,26 @@
+meta {
+  name: 04 Deliver Webhook (duplicate — dedup demo)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/dev/webhooks/fake_a/deliver
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "providerPaymentId": "{{providerPaymentId}}",
+    "outcome": "ok"
+  //   ,
+  //   "eventId": "evt_demo_4" this rewriten with unique code
+  }
+}
+
+docs {
+  SAME eventId as 03 — PSP redelivery. Server acks 200 but ignores it:
+  unique(provider, provider_event_id) catches it (dedup layer 1).
+  Watch the app logs: "duplicate webhook ignored".
+}

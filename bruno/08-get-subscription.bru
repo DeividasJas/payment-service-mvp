@@ -1,0 +1,15 @@
+meta {
+  name: 08 Get Subscription
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/v1/subscriptions/{{subscriptionId}}
+  body: none
+  auth: none
+}
+
+headers {
+  x-api-key: {{apiKey}}
+}

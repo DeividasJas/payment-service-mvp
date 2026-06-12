@@ -1,0 +1,21 @@
+meta {
+  name: 13 List Payments by Subscription
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/v1/payments?subscriptionId={{subscriptionId}}
+  body: none
+  auth: none
+}
+
+headers {
+  x-api-key: {{apiKey}}
+}
+
+docs {
+  All recurring charges of one subscription — first charge, renewals,
+  dunning retries. Grouping handle is the subscription_id FK
+  (order_reference is null on subscription rows).
+}

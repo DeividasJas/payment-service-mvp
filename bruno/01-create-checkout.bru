@@ -1,0 +1,45 @@
+meta {
+  name: 01 Create Checkout
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/v1/checkouts
+  body: json
+  auth: none
+}
+
+headers {
+  x-api-key: {{apiKey}}
+}
+
+body:json {
+  {
+    "customerExternalId": "user-1",
+    "amount": 19,
+    "currency": "EUR",
+    "orderReference": "order-1234000",
+    "successUrl": "http://localhost/ok",
+    "cancelUrl": "http://localhost/cancel",
+    "idempotencyKey": "idem-9000"
+  }
+}
+
+script:post-response {
+  if (res.status === 201 || res.status === 200) {
+    bru.setEnvVar("paymentId", res.body.paymentId);
+    if (res.body.nextAction) {
+      // providerPaymentId is the last path segment of the redirect url
+      const parts = res.body.nextAction.url.split("/");
+      bru.setEnvVar("providerPaymentId", parts[parts.length - 1]);
+    }
+  }
+}
+
+docs {
+  Creates a one-time payment. Provider omitted — service routes to the
+  project's highest-priority active PSP (fake_a).
+  Re-send with the SAME idempotencyKey to see the idempotent response.
+  Add "provider": "fake_b" and amount >= 50000 to see requires_action (3DS).
+}

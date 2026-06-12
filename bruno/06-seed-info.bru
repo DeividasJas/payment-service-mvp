@@ -1,0 +1,24 @@
+meta {
+  name: 06 Seed Info (grab plan + payment method ids)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/dev/seed-info
+  body: none
+  auth: none
+}
+
+script:post-response {
+  if (res.status === 200) {
+    bru.setEnvVar("planId", res.body.planId);
+    bru.setEnvVar("paymentMethodId", res.body.goodPaymentMethodId);
+  }
+}
+
+docs {
+  Dev helper returning seeded demo ids. Auto-fills planId + paymentMethodId
+  env vars for the subscription requests.
+  Use failingPaymentMethodId instead to demo dunning.
+}

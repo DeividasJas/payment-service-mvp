@@ -1,0 +1,25 @@
+meta {
+  name: 05 Deliver Webhook (stale fail after success)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/dev/webhooks/fake_a/deliver
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "providerPaymentId": "{{providerPaymentId}}",
+    "outcome": "fail"
+  }
+}
+
+docs {
+  Out-of-order delivery demo: a 'failed' event arriving AFTER the payment
+  already succeeded. New eventId, so it passes dedup layer 1 — but the
+  transition map rejects succeeded -> failed (dedup layer 2).
+  Watch the logs: "transition rejected". Payment stays succeeded.
+}

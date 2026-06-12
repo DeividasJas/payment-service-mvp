@@ -1,0 +1,17 @@
+meta {
+  name: 09 Run Billing Tick
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/dev/billing/run
+  body: none
+  auth: none
+}
+
+docs {
+  Manually triggers the billing engine (production: cron). Charges every
+  subscription whose nextBillingAt <= now. To demo: UPDATE subscriptions
+  SET next_billing_at = NOW() in the DB, then run this.
+}
