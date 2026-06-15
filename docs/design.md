@@ -242,6 +242,7 @@ PSP subscription APIs differ and some PSPs lack them — owning the schedule kee
 ## Nice-to-Haves (deferred)
 
 - **Smart PSP routing** — today the default is the `priority` column; later the same `resolveProvider()` seam can grow, with zero caller changes: rule-based routing (per currency/region), weighted split (sticky by customer hash — saved tokens live at one PSP), cost-based (cheapest fee for the amount), health-based demotion on rising error rates. Failover only on *infra* errors — a decline is an answer, never re-routed to another PSP.
-- Refund flow (`refunds` table exists, endpoint deferred); saved-method setup sessions (`createSetupSession`); nightly reconciliation vs PSP (lost-webhook safety net); project-facing webhooks via outbox; disputes/chargebacks; multi-currency; proration/trials/coupons; sandbox mode.
+- **Saved-method onboarding** — MVP assumes payment methods exist (seeded demo only). Real flow: new user → `createSetupSession` redirects to PSP's hosted card capture → tokenizes card → app creates `payment_methods` row → user can then subscribe. Without this, new customers hit a wall.
+- Refund flow (`refunds` table exists, endpoint deferred); nightly reconciliation vs PSP (lost-webhook safety net); project-facing webhooks via outbox; disputes/chargebacks; multi-currency; proration/trials/coupons; sandbox mode.
 
 
